@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ibrahim Aasim</title>
+<meta name="description" content="Ibrahim Aasim. Math-CS at UC San Diego, Class of 2028. Interested in AI engineering and computational biology. Two-time first-place hackathon winner." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05070c;
+    --panel:#0b1019;
+    --line:rgba(148,178,255,.11);
+    --text:#e9edf5;
+    --dim:#8f97a9;
+    --blue:#4a7dff;
+    --blue-soft:rgba(74,125,255,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  h1,h2,h3{font-family:'Sora',sans-serif}
+  .accent{color:var(--blue)}
+
+  /* ---------- curtain intro ---------- */
+  #curtain{
+    position:fixed;inset:0;z-index:200;background:var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .8s cubic-bezier(.7,0,.2,1);
+  }
+  #curtain.away{transform:translateY(-101%)}
+  #curtain .mark{
+    font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--dim);opacity:0;animation:pulse 1s ease .1s forwards;
+  }
+  @keyframes pulse{0%{opacity:0;letter-spacing:.6em}100%{opacity:1;letter-spacing:.3em}}
+
+  /* ---------- progress bar ---------- */
+  #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--blue);z-index:100}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 32px;
+    background:linear-gradient(to bottom, rgba(5,7,12,.92), rgba(5,7,12,0));
+  }
+  nav .logo{font-family:'Sora',sans-serif;font-weight:700;font-size:17px}
+  nav .logo b{color:var(--blue)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav ul a{font-size:13.5px;color:var(--dim);transition:color .2s}
+  nav ul a:hover{color:var(--text)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:90px 20px 70px;text-align:center;
+  }
+  #bg3d{position:absolute;inset:0;z-index:0;opacity:.5}
+  .entrance{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%}
+  .hero .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.14em;
+    color:var(--dim);text-transform:uppercase;margin-bottom:30px;
+    opacity:0;transform:translateY(14px);
+  }
+  .name-line{
+    font-family:'Sora',sans-serif;font-weight:800;text-transform:uppercase;
+    font-size:clamp(56px,12.5vw,170px);line-height:.94;letter-spacing:-.02em;
+    overflow:hidden;display:block;white-space:nowrap;
+  }
+  .name-line .l{display:inline-block;transform:translateY(115%)}
+  .name-line.last{color:transparent;-webkit-text-stroke:2px var(--text);margin-top:-.04em}
+  .hero .tagline{
+    margin-top:38px;max-width:620px;color:var(--dim);font-size:17.5px;
+    opacity:0;transform:translateY(14px);
+  }
+  .hero .tagline strong{color:var(--text);font-weight:600}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:32px;
+    opacity:0;transform:translateY(14px)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 26px;font-size:14px;font-weight:600;
+    border:1px solid var(--line);border-radius:8px;transition:all .25s;
+    background:rgba(11,16,25,.55);backdrop-filter:blur(6px);
+  }
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{transform:translateY(-2px);background:#5d8bff}
+  .btn:not(.primary):hover{border-color:var(--blue);color:var(--blue)}
+  .scroll-hint{
+    position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--dim);z-index:2;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  body.entered .eyebrow{transition:opacity .6s ease .8s, transform .6s ease .8s;opacity:1;transform:none}
+  body.entered .name-line .l{transition:transform .9s cubic-bezier(.2,.8,.2,1);transform:translateY(0)}
+  body.entered .tagline{transition:opacity .7s ease 1.05s, transform .7s ease 1.05s;opacity:1;transform:none}
+  body.entered .cta-row{transition:opacity .7s ease 1.25s, transform .7s ease 1.25s;opacity:1;transform:none}
+
+  /* ---------- sections ---------- */
+  section{padding:120px 32px;position:relative}
+  .wrap{max-width:1040px;margin:0 auto}
+  .kicker{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--blue);margin-bottom:16px;
+  }
+  h2{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:20px}
+  .lead{color:var(--dim);font-size:17.5px;max-width:680px}
+  .lead strong{color:var(--text)}
+  .lead + .lead{margin-top:18px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:56px}
+  .stat{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px 26px;
+    transition:transform .25s,border-color .25s;
+  }
+  .stat:hover{transform:translateY(-4px);border-color:rgba(74,125,255,.4)}
+  .stat .num{font-family:'Sora',sans-serif;font-weight:800;font-size:40px;color:var(--text)}
+  .stat .num .accent{color:var(--blue)}
+  .stat .lbl{font-size:13.5px;color:var(--dim);margin-top:6px}
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:52px;perspective:1200px}
+  .card{
+    position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:30px 28px;transition:border-color .25s;transform-style:preserve-3d;will-change:transform;
+    display:flex;flex-direction:column;gap:13px;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
+    background:radial-gradient(560px circle at var(--mx,50%) var(--my,50%), var(--blue-soft), transparent 45%);
+    opacity:0;transition:opacity .3s;
+  }
+  .card:hover::before{opacity:1}
+  .card:hover{border-color:rgba(74,125,255,.45)}
+  .card .top{display:flex;justify-content:space-between;align-items:center}
+  .card .yr{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--dim)}
+  .card .flag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--blue);border:1px solid rgba(74,125,255,.35);border-radius:99px;padding:4px 10px;
+  }
+  .card h3{font-size:23px;font-weight:700;letter-spacing:-.01em}
+  .card p{color:var(--dim);font-size:15.5px;flex:1}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim);
+    border:1px solid var(--line);padding:4px 10px;border-radius:6px}
+  .card .link{
+    font-size:13.5px;font-weight:600;color:var(--blue);
+    display:inline-flex;gap:8px;align-items:center;margin-top:4px;transition:gap .2s;
+  }
+  .card:hover .link{gap:12px}
+  .card a.cover::after{content:"";position:absolute;inset:0;border-radius:14px}
+
+  /* linkedin highlights */
+  .li-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:52px}
+  .li-card{
+    position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:30px 28px;transition:transform .25s,border-color .25s;display:flex;flex-direction:column;gap:12px;
+  }
+  .li-card:hover{transform:translateY(-4px);border-color:rgba(74,125,255,.45)}
+  .li-card .badge{
+    display:inline-flex;align-self:flex-start;
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--blue);border:1px solid rgba(74,125,255,.35);border-radius:99px;padding:4px 12px;
+  }
+  .li-card h3{font-size:20px;font-weight:700}
+  .li-card p{color:var(--dim);font-size:15px;flex:1}
+  .li-card .go{font-size:13.5px;font-weight:600;color:var(--blue);display:inline-flex;gap:8px;align-items:center}
+  .li-card a.cover::after{content:"";position:absolute;inset:0;border-radius:14px}
+
+  /* footer */
+  footer{padding:120px 32px 44px;border-top:1px solid var(--line);position:relative}
+  footer .big{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(36px,7vw,88px);
+    line-height:1.05;letter-spacing:-.025em}
+  footer .big a{transition:color .2s}
+  footer .big a:hover{color:var(--blue)}
+  .foot-links{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px}
+  .foot-links a{font-size:13.5px;color:var(--dim);transition:color .2s}
+  .foot-links a:hover{color:var(--blue)}
+  .foot-bottom{margin-top:70px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    color:var(--dim);font-size:13px}
+
+  /* reveal variants */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.from-left{transform:translateX(-40px)}
+  .reveal.from-right{transform:translateX(40px)}
+  .reveal.in{opacity:1;transform:none}
+  .stagger > *{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+  .stagger.in > *{opacity:1;transform:none}
+  .stagger.in > *:nth-child(1){transition-delay:.05s}
+  .stagger.in > *:nth-child(2){transition-delay:.15s}
+  .stagger.in > *:nth-child(3){transition-delay:.25s}
+  .stagger.in > *:nth-child(4){transition-delay:.35s}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    #curtain{display:none}
+    .reveal,.stagger > *{opacity:1 !important;transform:none !important;transition:none !important}
+    .hero .eyebrow,.name-line .l,.hero .tagline,.cta-row{
+      opacity:1 !important;transform:none !important;transition:none !important}
+    .scroll-hint{animation:none}
+    #bg3d{display:none}
+  }
+  @media (max-width:720px){
+    nav ul{display:none}
+    section{padding:88px 20px}
+    .name-line{font-size:clamp(42px,14vw,84px)}
+  }
+</style>
+</head>
+<body>
+
+<div id="curtain"><div class="mark">Ibrahim Aasim</div></div>
+<div id="progress"></div>
+
+<nav>
+  <a class="logo" href="#top">ibrahim<b>.</b>aasim</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="#highlights">Highlights</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div id="bg3d" aria-hidden="true"></div>
+  <div class="entrance" id="entrance">
+    <div class="eyebrow">Math-CS &middot; UC San Diego &middot; Class of 2028</div>
+    <div>
+      <span class="name-line first" aria-hidden="true"></span>
+      <span class="name-line last" aria-hidden="true"></span>
+      <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ibrahim Aasim</h1>
+    </div>
+    <p class="tagline"><strong>I build software for hard problems.</strong> Right now that means AI engineering and computational biology, with two first-place hackathon finishes this year to show for it.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#work">See my projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll &#8595;</div>
+</header>
+
+<section id="about" class="reveal">
+  <div class="wrap">
+    <div class="kicker">About</div>
+    <h2>Math first, then code.<br>Now <span class="accent">both.</span></h2>
+    <p class="lead">I came to programming through math and stayed for the building. This year I won back-to-back hackathons at Caltech and UCSF, both at the intersection of AI and biology. One was a benchmark for testing AI models on longevity research. The other was a protein mutation prediction pipeline built in 24 hours.</p>
+    <p class="lead">Alongside school I work as a lead math instructor, which turns out to be great training for engineering: if you can explain limits to a ninth grader, you can explain a system design to anyone. I'm aiming for software engineering internships in Summer 2027 and I'm most drawn to AI engineering and computational biology right now.</p>
+    <div class="stats stagger">
+      <div class="stat"><div class="num"><span class="count" data-to="2">0</span><span class="accent">&times;</span></div><div class="lbl">First-place hackathon wins in 2026</div></div>
+      <div class="stat"><div class="num"><span class="count" data-to="250">0</span><span class="accent">+</span></div><div class="lbl">Competitors at the Caltech hackathon</div></div>
+      <div class="stat"><div class="num"><span class="count" data-to="24">0</span><span class="accent">h</span></div><div class="lbl">To build a protein prediction pipeline</div></div>
+      <div class="stat"><div class="num">'28</div><div class="lbl">Math-CS, UC San Diego</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="reveal from-left">
+      <div class="kicker">Projects</div>
+      <h2>Things I've built</h2>
+    </div>
+    <div class="grid stagger">
+
+      <article class="card">
+        <div class="top"><span class="yr">2026</span><span class="flag">Flagship</span></div>
+        <h3>RepoReview</h3>
+        <p>A code review tool that actually knows your codebase. It indexes a repository into a vector database, pulls the relevant context for each change, and runs a structured LLM review pass. Deployed and live on Railway.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">ChromaDB</span><span class="tag">Streamlit</span><span class="tag">Railway</span></div>
+        <span class="link">View project &#8594;</span>
+        <a class="cover" href="https://github.com/ibrahimaasim77/RepoReview" target="_blank" rel="noopener" aria-label="RepoReview on GitHub"></a>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="yr">2026</span><span class="flag">1st &mdash; UCSF</span></div>
+        <h3>EvoEmu</h3>
+        <p>Protein mutation prediction built in 24 hours at the UCSF QBI Hackathon. It pairs ESM-2 embeddings with BioEMU structure sampling to score candidate mutations. Took first place.</p>
+        <div class="tags"><span class="tag">ESM-2</span><span class="tag">BioEMU</span><span class="tag">Claude API</span></div>
+        <span class="link">View project &#8594;</span>
+        <a class="cover" href="https://github.com/ibrahimaasim77/EvoEmu" target="_blank" rel="noopener" aria-label="EvoEmu on GitHub"></a>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="yr">2026</span><span class="flag">1st &mdash; Caltech</span></div>
+        <h3>LongevityBench-Mouse</h3>
+        <p>A benchmark for testing how well AI models handle longevity research questions. Built with a two-person team at the Caltech Longevity Hackathon and took first place against 250+ competitors.</p>
+        <div class="tags"><span class="tag">Benchmarking</span><span class="tag">Claude API</span><span class="tag">Python</span></div>
+        <span class="link">View project &#8594;</span>
+        <a class="cover" href="https://github.com/ibrahimaasim77/longevity-redflag-bench" target="_blank" rel="noopener" aria-label="LongevityBench on GitHub"></a>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="yr">2026</span><span class="flag">Systems</span></div>
+        <h3>Market Analysis System</h3>
+        <p>A multi-agent research system that gathers market data and drafts analysis, with a human making every decision. Built to learn how LLM systems behave when real stakes are involved.</p>
+        <div class="tags"><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">Python</span></div>
+        <span class="link">View project &#8594;</span>
+        <a class="cover" href="https://github.com/ibrahimaasim77/multi-agent-trading-system" target="_blank" rel="noopener" aria-label="Market analysis system on GitHub"></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="highlights">
+  <div class="wrap">
+    <div class="reveal from-right">
+      <div class="kicker">Highlights</div>
+      <h2>From LinkedIn</h2>
+      <p class="lead">Photos and write-ups from the wins. Click through for the full posts.</p>
+    </div>
+    <div class="li-grid stagger">
+
+      <article class="li-card">
+        <span class="badge">First place</span>
+        <h3>Caltech Longevity Hackathon</h3>
+        <p>How a two-person team beat 250+ competitors in 24 hours. Photos from the event and the full LongevityBench-Mouse story.</p>
+        <span class="go">Read the post &#8594;</span>
+        <a class="cover" href="https://www.linkedin.com/posts/ibrahim-aasim-58ab06323_ai-hackathon-longevity-ugcPost-7469878572481028096-tYeC/" target="_blank" rel="noopener" aria-label="Caltech hackathon LinkedIn post"></a>
+      </article>
+
+      <article class="li-card">
+        <span class="badge">Back-to-back</span>
+        <h3>UCSF QBI Hackathon</h3>
+        <p>Second consecutive first-place finish, this time building EvoEmu for protein mutation prediction. Photos and demo in the post.</p>
+        <span class="go">Read the post &#8594;</span>
+        <a class="cover" href="https://www.linkedin.com/posts/ibrahim-aasim-58ab06323_hackathon-computationalbiology-machinelearning-ugcPost-7478236967692947456-NCVU/" target="_blank" rel="noopener" aria-label="UCSF hackathon LinkedIn post"></a>
+      </article>
+
+      <article class="li-card">
+        <span class="badge">Profile</span>
+        <h3>Connect on LinkedIn</h3>
+        <p>Math-CS at UC San Diego, Class of 2028. Open to Summer 2027 software engineering internships.</p>
+        <span class="go">View profile &#8594;</span>
+        <a class="cover" href="https://www.linkedin.com/in/ibrahim-aasim-58ab06323" target="_blank" rel="noopener" aria-label="Ibrahim Aasim on LinkedIn"></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="kicker">Contact</div>
+    <div class="big"><a href="https://www.linkedin.com/in/ibrahim-aasim-58ab06323" target="_blank" rel="noopener">Let's talk.</a></div>
+    <div class="foot-links">
+      <a href="https://github.com/ibrahimaasim77" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/ibrahim-aasim-58ab06323" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Ibrahim Aasim</span>
+      <span>San Diego, CA</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* split name into animated letters */
+  function splitInto(el, word, stagger, base){
+    for(var i=0;i<word.length;i++){
+      var s = document.createElement('span');
+      s.className = 'l';
+      s.textContent = word[i];
+      s.style.transitionDelay = (base + i*stagger) + 's';
+      el.appendChild(s);
+    }
+  }
+  splitInto(document.querySelector('.name-line.first'), 'IBRAHIM', 0.045, 0.15);
+  splitInto(document.querySelector('.name-line.last'), 'AASIM', 0.045, 0.45);
+
+  /* curtain + entrance */
+  var curtain = document.getElementById('curtain');
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      curtain.classList.add('away');
+      document.body.classList.add('entered');
+      setTimeout(function(){ curtain.remove(); }, 900);
+    }, reduced ? 0 : 700);
+  });
+  setTimeout(function(){
+    if(!document.body.classList.contains('entered')){
+      curtain.classList.add('away');
+      document.body.classList.add('entered');
+    }
+  }, 2500);
+
+  /* scroll progress + hero parallax */
+  var bar = document.getElementById('progress');
+  var entrance = document.getElementById('entrance');
+  var hint = document.querySelector('.scroll-hint');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (p*100) + '%';
+    if(!reduced){
+      var y = window.scrollY, vh = window.innerHeight;
+      if(y < vh){
+        entrance.style.transform = 'translateY(' + (y*0.28) + 'px)';
+        entrance.style.opacity = Math.max(1 - y/(vh*0.85), 0);
+        if(hint) hint.style.opacity = Math.max(1 - y/(vh*0.3), 0);
+      }
+    }
+  }, {passive:true});
+
+  /* reveal on scroll */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal, .stagger').forEach(function(el){ io.observe(el); });
+
+  /* count-up stats */
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      var el = e.target, to = parseInt(el.dataset.to,10);
+      if(reduced){ el.textContent = to; return; }
+      var start = null, dur = 1400;
+      function step(ts){
+        if(!start) start = ts;
+        var t = Math.min((ts-start)/dur, 1);
+        var eased = 1 - Math.pow(1-t, 3);
+        el.textContent = Math.round(to*eased);
+        if(t<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  },{threshold:.6});
+  document.querySelectorAll('.count').forEach(function(el){ cio.observe(el); });
+
+  /* 3D tilt on cards */
+  if(!reduced && matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.card, .li-card').forEach(function(card){
+      card.addEventListener('mousemove', function(ev){
+        var r = card.getBoundingClientRect();
+        var x = (ev.clientX - r.left)/r.width, y = (ev.clientY - r.top)/r.height;
+        card.style.setProperty('--mx', (x*100)+'%');
+        card.style.setProperty('--my', (y*100)+'%');
+        card.style.transform = 'rotateY('+((x-.5)*7)+'deg) rotateX('+((.5-y)*7)+'deg) translateZ(0)';
+      });
+      card.addEventListener('mouseleave', function(){
+        card.style.transform = 'rotateY(0) rotateX(0)';
+      });
+    });
+  }
+
+  /* quiet particle field */
+  if(reduced || typeof THREE === 'undefined') return;
+
+  var mount = document.getElementById('bg3d');
+  var W = mount.clientWidth, H = mount.clientHeight;
+  var scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x05070c, 0.06);
+  var camera = new THREE.PerspectiveCamera(60, W/H, 0.1, 100);
+  camera.position.z = 16;
+  var renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(W, H);
+  mount.appendChild(renderer.domElement);
+
+  var COUNT = 100, RANGE = 24, LINK = 4.0;
+  var pts = [], vels = [];
+  for(var i=0;i<COUNT;i++){
+    pts.push(new THREE.Vector3(
+      (Math.random()-.5)*RANGE, (Math.random()-.5)*RANGE*0.6, (Math.random()-.5)*RANGE*0.6));
+    vels.push(new THREE.Vector3(
+      (Math.random()-.5)*0.009, (Math.random()-.5)*0.009, (Math.random()-.5)*0.009));
+  }
+
+  var pGeo = new THREE.BufferGeometry().setFromPoints(pts);
+  var pMat = new THREE.PointsMaterial({
+    color:0x4a7dff, size:0.11, transparent:true, opacity:0.7,
+    blending:THREE.AdditiveBlending, depthWrite:false
+  });
+  scene.add(new THREE.Points(pGeo, pMat));
+
+  var maxLines = COUNT*6;
+  var lGeo = new THREE.BufferGeometry();
+  var lPos = new Float32Array(maxLines*6);
+  lGeo.setAttribute('position', new THREE.BufferAttribute(lPos, 3).setUsage(THREE.DynamicDrawUsage));
+  var lMat = new THREE.LineBasicMaterial({color:0x4a7dff, transparent:true, opacity:0.13,
+    blending:THREE.AdditiveBlending, depthWrite:false});
+  scene.add(new THREE.LineSegments(lGeo, lMat));
+
+  var mouseX = 0, mouseY = 0;
+  window.addEventListener('mousemove', function(e){
+    mouseX = (e.clientX / window.innerWidth - .5);
+    mouseY = (e.clientY / window.innerHeight - .5);
+  }, {passive:true});
+
+  window.addEventListener('resize', function(){
+    W = mount.clientWidth; H = mount.clientHeight;
+    camera.aspect = W/H; camera.updateProjectionMatrix();
+    renderer.setSize(W, H);
+  });
+
+  var clock = new THREE.Clock();
+  function tick(){
+    requestAnimationFrame(tick);
+    var t = clock.getElapsedTime();
+    for(var i=0;i<COUNT;i++){
+      var p = pts[i]; p.add(vels[i]);
+      if(Math.abs(p.x)>RANGE/2) vels[i].x*=-1;
+      if(Math.abs(p.y)>RANGE*0.3) vels[i].y*=-1;
+      if(Math.abs(p.z)>RANGE*0.3) vels[i].z*=-1;
+    }
+    pGeo.setFromPoints(pts);
+    var c = 0;
+    for(var a=0;a<COUNT && c<maxLines;a++){
+      for(var b=a+1;b<COUNT && c<maxLines;b++){
+        if(pts[a].distanceTo(pts[b]) < LINK){
+          lPos[c*6]=pts[a].x; lPos[c*6+1]=pts[a].y; lPos[c*6+2]=pts[a].z;
+          lPos[c*6+3]=pts[b].x; lPos[c*6+4]=pts[b].y; lPos[c*6+5]=pts[b].z;
+          c++;
+        }
+      }
+    }
+    lGeo.setDrawRange(0, c*2);
+    lGeo.attributes.position.needsUpdate = true;
+    scene.rotation.y = t*0.03 + mouseX*0.3;
+    scene.rotation.x = mouseY*0.15;
+    renderer.render(scene, camera);
+  }
+  tick();
+})();
+</script>
+
+</body>
+</html>
