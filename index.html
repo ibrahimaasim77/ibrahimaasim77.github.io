@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ibrahim Aasim</title>
-<meta name="description" content="Ibrahim Aasim. Math-CS at UC San Diego, Class of 2028. Protein engineering research at UCSF, real-time computer vision, and four first-place hackathon wins in 2026." />
+<meta name="description" content="Ibrahim Aasim. Math-CS at UC San Diego, Class of 2028. ML research at UCSF, real-time computer vision, and four first-place hackathon wins in 2026." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://ibrahimaasim77.github.io/" />
 <meta property="og:title" content="Ibrahim Aasim" />
-<meta property="og:description" content="Math-CS at UC San Diego. Protein research at UCSF. Four first-place hackathon wins in 2026." />
+<meta property="og:description" content="Math-CS at UC San Diego. ML research at UCSF. Four first-place hackathon wins in 2026." />
 <meta name="twitter:card" content="summary" />
 <meta name="theme-color" content="#050506" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,16 +17,17 @@
 <style>
   :root{
     --void:#050506; --panel:#121318; --panel2:#0d0e12; --hair:rgba(255,255,255,.08);
-    --txt:#f2f3f5; --mute:#9a9ea8; --dim:#6e7280; --glow:#b8c6ff; --amber:#f5c04a; --term:#2a2d35;
+    --txt:#f2f3f5; --mute:#9a9ea8; --dim:#6e7280; --glow:#b8c6ff; --amber:#f5c04a;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{background:var(--void);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.6;
     -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body.locked{overflow:hidden}
   a{color:inherit;text-decoration:none}
   a:focus-visible,button:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:8px}
   .mono{font-family:'JetBrains Mono',monospace}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 
   /* dithered glow under headings */
   .h{font-weight:600;letter-spacing:-.045em;line-height:1.05;font-size:clamp(36px,5vw,58px);position:relative;display:inline-block}
@@ -38,9 +39,8 @@
             mask:radial-gradient(50% 50% at 50% 50%,#000 0%,rgba(0,0,0,.35) 55%,transparent 100%);
     opacity:0;transform:scaleX(.4);transition:opacity 1.2s ease .2s,transform 1.4s cubic-bezier(.2,.8,.2,1) .2s}
   .in .h::after,.loaded .h.in::after{opacity:1;transform:none}
-  .center{text-align:center}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mute);letter-spacing:.02em;margin-bottom:22px;display:block}
   .sub{color:var(--mute);font-size:18px;line-height:1.6;max-width:640px;margin-top:44px}
-  .center .sub,.hero .sub{margin-left:auto;margin-right:auto}
 
   /* nav */
   nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
@@ -50,70 +50,69 @@
   nav .links{display:flex;gap:28px;align-items:center}
   nav .links a{font-size:14px;color:var(--mute);transition:color .2s}
   nav .links a:hover{color:var(--txt)}
-  nav .links a.cta{background:var(--txt);color:#0a0a0c;padding:9px 18px;border-radius:999px;font-weight:500}
+  nav .links a.cta{color:var(--txt);border:1px solid rgba(255,255,255,.2);padding:8px 16px;border-radius:999px}
+  nav .links a.cta:hover{background:var(--txt);color:#0a0a0c}
 
   /* hero */
-  .hero{min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 24px 40px}
-  .status{font-size:13px;color:var(--mute);display:inline-flex;gap:8px;align-items:center}
+  .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 60px;position:relative}
+  .boot{display:flex;flex-direction:column;align-items:center}
+  .hi{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(30px,3.4vw,42px);color:var(--glow);line-height:1}
+  .hero h1{font-size:clamp(56px,9.5vw,124px);font-weight:600;letter-spacing:-.055em;line-height:1;margin-top:14px}
+  .hero h1::after{height:70px}
+  .hero .sub{margin:48px auto 0;max-width:600px}
+  .status{margin-top:28px;font-size:13px;color:var(--mute);display:inline-flex;gap:8px;align-items:center}
   .status i{width:7px;height:7px;border-radius:50%;background:#28c840;box-shadow:0 0 10px #28c840;animation:blink 2s ease-in-out infinite}
   @keyframes blink{50%{opacity:.35}}
-  .hero h1{font-size:clamp(56px,9.5vw,124px);font-weight:600;letter-spacing:-.055em;line-height:1;margin-top:28px}
-  .hero h1::after{height:70px}
-  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:44px}
-  .cmd{display:inline-flex;align-items:center;gap:12px;background:#16171b;border:1px solid var(--hair);border-radius:999px;
-    padding:13px 20px;font-size:14px;color:#d6d8dd;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:border-color .2s}
-  .cmd:hover{border-color:rgba(255,255,255,.25)}
-  .cmd svg{width:14px;height:14px;stroke:var(--mute)}
-  .btn{display:inline-flex;align-items:center;background:var(--txt);color:#0a0a0c;border-radius:999px;padding:13px 22px;font-weight:500;font-size:15px;transition:transform .2s}
-  .btn:hover{transform:translateY(-2px)}
-  .boot{display:flex;flex-direction:column;align-items:center}
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:500;font-size:15px;transition:transform .2s,background .2s,color .2s;
+    border:1px solid rgba(255,255,255,.18)}
+  .btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.06)}
+  .btn.solid{background:var(--txt);color:#0a0a0c;border-color:var(--txt)}
+  .btn.solid:hover{background:#fff}
+  .scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translate(-50%,6px)}}
   .boot > *{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity 1s ease,transform 1s ease,filter 1s ease}
   .loaded .boot > *{opacity:1;transform:none;filter:none}
-  .loaded .boot > *:nth-child(2){transition-delay:.15s}
-  .loaded .boot > *:nth-child(3){transition-delay:.4s}
-  .loaded .boot > *:nth-child(4){transition-delay:.55s}
+  .loaded .boot > *:nth-child(2){transition-delay:.12s}
+  .loaded .boot > *:nth-child(3){transition-delay:.35s}
+  .loaded .boot > *:nth-child(4){transition-delay:.5s}
+  .loaded .boot > *:nth-child(5){transition-delay:.62s}
 
-  /* tilted terminal */
-  .stage{perspective:1400px;padding:20px 24px 120px;display:flex;justify-content:center}
-  .term{width:min(800px,100%);background:var(--term);border-radius:16px;border:1px solid var(--hair);
-    box-shadow:0 40px 120px rgba(0,0,0,.8);overflow:hidden;transform-origin:50% 0;will-change:transform}
-  .bar{display:flex;gap:8px;align-items:center;padding:14px 16px;position:relative}
-  .bar i{width:12px;height:12px;border-radius:50%}
-  .bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
-  .bar span{position:absolute;left:0;right:0;text-align:center;font-size:13px;color:var(--mute);pointer-events:none}
-  .tbody{padding:16px 28px 22px;font-family:'JetBrains Mono',monospace;font-size:14.5px;color:#d6d8dd;min-height:380px;display:flex;flex-direction:column}
-  .tbody .ln{white-space:pre;overflow:hidden;min-height:1.75em;line-height:1.75}
-  .tbody .w{color:#fff}.tbody .m{color:var(--mute)}.tbody .ok{color:#28c840}.tbody .nw{color:var(--amber)}
-  .tbody .grow{flex:1}
-  .rule{height:1px;background:rgba(255,255,255,.2);margin:6px 0}
-  .caret{display:inline-block;width:.6em;background:#fff;animation:caret 1s steps(1) infinite}
-  @keyframes caret{50%{opacity:0}}
-  .amber{color:var(--amber)}
+  section{padding:140px 0;position:relative}
 
-  section{padding:150px 0;position:relative}
-
-  /* question pills */
-  .ask .rows{margin-top:72px;display:flex;flex-direction:column;gap:14px;overflow:hidden;
-    -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-  .row{display:flex;gap:14px;width:max-content;animation:drift 60s linear infinite}
-  .row.r2{animation-direction:reverse;animation-duration:70s}
-  .row.r3{animation-duration:80s}
-  .ask .rows:hover .row{animation-play-state:paused}
-  @keyframes drift{to{transform:translateX(calc(-50% - 7px))}}
-  .pill{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:15px 22px;font-size:17px;color:#e4e6ea;white-space:nowrap;
-    transition:background .35s,color .35s,border-color .35s}
-  .pill:hover,.pill.lit{background:var(--txt);color:#0a0a0c;border-color:var(--txt)}
-  .note-line{margin-top:40px;color:var(--mute);font-size:15px}
+  /* about (taped note) */
+  .about{padding-top:60px}
+  .note-wrap{display:flex;justify-content:center;perspective:1400px;padding:0 24px}
+  .paper{position:relative;width:min(880px,100%);background:#eceae4;color:#2a2b30;padding:50px 58px;box-shadow:0 30px 80px rgba(0,0,0,.85);transform:rotate(-1.2deg)}
+  .tape{position:absolute;width:150px;height:42px;background:rgba(244,241,232,.85);box-shadow:0 2px 6px rgba(0,0,0,.25);top:-18px}
+  .tape.l{left:-40px;transform:rotate(-28deg)}.tape.r{right:-40px;transform:rotate(30deg)}
+  .paper .lbl{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#7a7c84;letter-spacing:.06em;text-transform:uppercase}
+  .paper p{font-size:19.5px;line-height:1.6;margin-top:18px}
+  .paper p.bold{font-weight:600;font-size:23px;color:#121318;letter-spacing:-.01em;line-height:1.45}
+  .paper .sig{font-family:'Instrument Serif',serif;font-style:italic;font-size:34px;color:#121318;margin-top:26px;line-height:1}
 
   /* numbers */
-  .nums{display:flex;flex-direction:column;gap:70px}
-  .num .big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
-  .num .n{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(120px,17vw,220px);line-height:.85;letter-spacing:-.03em}
-  .num .u{font-size:clamp(28px,3.6vw,46px);font-weight:500;letter-spacing:-.03em;color:var(--glow);padding-bottom:.45em}
-  .num p{color:var(--mute);margin-top:14px;font-size:17px;max-width:620px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .num .n{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(96px,11vw,150px);line-height:.85;letter-spacing:-.03em;display:block}
+  .num .u{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em;color:var(--glow);margin-top:16px}
+  .num p{color:var(--mute);margin-top:8px;font-size:15.5px;line-height:1.55}
+
+  /* experience */
+  .xp{margin-top:80px;border-top:1px solid var(--hair)}
+  .xrow{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:34px 0;border-bottom:1px solid var(--hair)}
+  .xrow .when{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mute);padding-top:6px}
+  .xrow h3{font-size:24px;font-weight:600;letter-spacing:-.03em}
+  .xrow .org{color:var(--glow);font-size:15px;margin-top:2px}
+  .xrow p{color:var(--mute);font-size:16px;margin-top:10px;max-width:720px}
+  .xrow p strong{color:var(--txt);font-weight:500}
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+  .ecard{background:var(--panel2);border:1px solid var(--hair);border-radius:18px;padding:26px 28px}
+  .ecard .k{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--mute)}
+  .ecard h4{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+  .ecard p{color:var(--mute);font-size:15px;margin-top:4px}
 
   /* wins */
-  .cards{margin-top:80px;display:grid;grid-template-columns:1fr 1fr;gap:36px 30px;perspective:1600px}
+  .cards{margin-top:80px;display:grid;grid-template-columns:1fr 1fr;gap:36px 30px}
   .win{position:relative;background:var(--panel);border:1px solid var(--hair);border-radius:24px;padding:34px;
     box-shadow:0 30px 80px rgba(0,0,0,.7);transition:border-color .3s;will-change:transform}
   .win:hover{border-color:rgba(184,198,255,.3)}
@@ -141,82 +140,57 @@
   .research-note{color:var(--mute);margin-top:28px;max-width:760px;font-size:16px}
   .research-note strong{color:var(--txt);font-weight:500}
 
-  /* projects terminal */
-  .pterm{margin-top:76px;background:var(--panel2);border:1px solid var(--hair);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-  .pterm .bar{background:#15161b}
-  .pterm .body{padding:26px 30px 30px;font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.6}
-  .proj{display:block;padding:14px 12px;margin:0 -12px;border-radius:10px;transition:background .25s}
-  .proj:hover{background:rgba(255,255,255,.04)}
-  .proj .nm{color:#fff}
-  .proj .nm::after{content:" ↗";color:var(--dim);transition:color .2s}
-  .proj:hover .nm::after{color:var(--amber)}
-  .proj .why{color:var(--mute);padding-left:3ch}
-  .proj .st{color:var(--dim);padding-left:3ch}
-
-  /* taped note */
-  .note-wrap{padding:60px 24px 140px;display:flex;justify-content:center;perspective:1400px}
-  .paper{position:relative;width:min(900px,100%);background:#eceae4;color:#2a2b30;padding:48px 56px;
-    box-shadow:0 30px 80px rgba(0,0,0,.85);transform:rotate(-1.2deg)}
-  .tape{position:absolute;width:150px;height:42px;background:rgba(244,241,232,.85);box-shadow:0 2px 6px rgba(0,0,0,.25);top:-18px}
-  .tape.l{left:-40px;transform:rotate(-28deg)}.tape.r{right:-40px;transform:rotate(30deg)}
-  .author{display:flex;gap:12px;align-items:center}
-  .av{width:44px;height:44px;border-radius:50%;background:conic-gradient(#2b54ff,#8b7bff,#ff6a3d,#2b54ff)}
-  .author b{display:block;font-weight:600;color:#1a1b1f}
-  .author small{color:#6e7078;font-size:14px}
-  .paper p{font-size:20px;line-height:1.55;margin-top:20px}
-  .paper p.bold{font-weight:600;font-size:24px;color:#121318;letter-spacing:-.01em}
-  .paper hr{border:0;border-top:1px solid rgba(0,0,0,.1);margin:24px 0 14px}
-  .paper .meta{font-size:14px;color:#7a7c84}
+  /* projects */
+  .plist{margin-top:76px;border-top:1px solid var(--hair)}
+  .proj{display:grid;grid-template-columns:1fr 1.3fr 44px;gap:36px;align-items:center;padding:36px 8px;border-bottom:1px solid var(--hair);
+    transition:padding .35s cubic-bezier(.2,.8,.2,1),background .35s}
+  .proj:hover{padding-left:22px;padding-right:22px;background:rgba(255,255,255,.025)}
+  .proj .kind{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--glow)}
+  .proj h3{font-size:30px;font-weight:600;letter-spacing:-.035em;margin-top:6px}
+  .proj p{color:var(--mute);font-size:16px}
+  .proj .stack{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--dim);margin-top:10px}
+  .proj .go{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);display:grid;place-items:center;transition:all .3s}
+  .proj:hover .go{background:var(--txt);color:#0a0a0c;transform:rotate(-45deg)}
 
   /* contact */
-  .contact{min-height:90svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  .contact{min-height:80svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
     background:radial-gradient(60% 55% at 50% 55%,#1a1d26 0%,#0b0c10 55%,var(--void) 100%)}
   .contact .h{font-size:clamp(52px,7vw,80px)}
-
-  /* footer terminal */
-  footer{border-top:1px solid var(--hair);padding:44px 40px 56px;font-family:'JetBrains Mono',monospace;font-size:16px}
-  footer .done{color:#d97757}
-  footer .rule{background:rgba(255,255,255,.25);margin:18px 0}
-  footer .stat{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mute);font-size:15px;margin-top:4px}
-  footer .teal{color:#5cc8c8}
-  footer .fl{margin-top:12px;color:var(--amber);font-size:15px}
-  footer .fl a{text-decoration:underline;text-underline-offset:3px}
-  footer .fl a:hover{color:#fff}
+  .contact .sub{margin:48px auto 0;padding:0 20px}
+  footer{border-top:1px solid var(--hair);padding:30px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--dim)}
+  footer a:hover{color:var(--txt)}
 
   /* cold-open intro */
   #intro{position:fixed;inset:0;z-index:200;background:var(--void);display:flex;align-items:center;justify-content:center;cursor:pointer;
     transition:opacity 1s ease,visibility 1s}
   #intro.gone{opacity:0;visibility:hidden}
-  #intro .ln{position:absolute;text-align:center;font-weight:500;letter-spacing:-.035em;font-size:clamp(28px,4.2vw,48px);
+  #intro .ln{position:absolute;text-align:center;font-weight:500;letter-spacing:-.035em;font-size:clamp(28px,4.2vw,48px);padding:0 24px;
     opacity:0;filter:blur(8px);transform:translateY(8px);transition:opacity .9s ease,filter .9s ease,transform .9s ease}
   #intro .ln.on{opacity:1;filter:none;transform:none}
   #intro .ln.off{opacity:0;filter:blur(8px);transform:translateY(-8px)}
   #intro .ln::after{content:"";position:absolute;left:-12%;right:-12%;top:100%;height:56px;
     background:repeating-linear-gradient(90deg,rgba(184,198,255,.2) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(184,198,255,.14) 0 1px,transparent 1px 3px);
     -webkit-mask:radial-gradient(50% 50% at 50% 50%,#000,rgba(0,0,0,.35) 55%,transparent);mask:radial-gradient(50% 50% at 50% 50%,#000,rgba(0,0,0,.35) 55%,transparent)}
-  #intro .ln .dim{color:var(--mute)}
   #intro .skip{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);
     opacity:0;transition:opacity .6s ease 1.2s}
   #intro.ready .skip{opacity:1}
-  body.locked{overflow:hidden}
 
   /* reveals */
   .rv{opacity:0;transform:translateY(36px);filter:blur(4px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s ease}
   .rv.in{opacity:1;transform:none;filter:none}
+  .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}
 
   @media (max-width:820px){
     nav{padding:18px 20px}
     nav .links a:not(.cta){display:none}
-    .cards,.steps{grid-template-columns:1fr}
-    .tbody{font-size:11px;padding:14px 14px;min-height:300px}
-    .pterm .body{font-size:13px;padding:20px}
-    .proj .why,.proj .st{padding-left:0}
-    .paper{padding:34px 26px}
-    .paper p{font-size:17px}.paper p.bold{font-size:19px}
-    .pill{font-size:15px;padding:12px 18px}
-    footer{padding:36px 20px 44px;font-size:14px}
-    section{padding:110px 0}
     .wrap{padding:0 20px}
+    .cards,.steps,.nums,.edu{grid-template-columns:1fr}
+    .xrow{grid-template-columns:1fr;gap:6px}
+    .proj{grid-template-columns:1fr 44px;gap:14px}
+    .proj .desc{grid-column:1 / -1}
+    .paper{padding:36px 26px}
+    .paper p{font-size:17px}.paper p.bold{font-size:19px}
+    section{padding:100px 0}
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -235,10 +209,11 @@
 </div>
 
 <nav id="nav">
-  <a class="wm" href="#top">ibrahim</a>
+  <a class="wm" href="#top">Ibrahim Aasim</a>
   <div class="links">
-    <a href="#wins">Wins</a>
-    <a href="#research">Research</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#wins">Hackathons</a>
     <a href="#projects">Projects</a>
     <a class="cta" href="#contact">Contact</a>
   </div>
@@ -246,62 +221,79 @@
 
 <header class="hero" id="top">
   <div class="boot">
-    <div class="status mono"><i></i>4 first places in 2026</div>
+    <span class="hi">Hi, I'm</span>
     <h1 class="h in">Ibrahim Aasim.</h1>
-    <p class="sub">Math-CS at UC San Diego. Protein research at UCSF. I build things that see, think and move.</p>
+    <p class="sub">I study math and computer science at UC San Diego, do machine learning research at UCSF, and build things that see, think and move.</p>
+    <span class="status mono"><i></i>Open to Summer 2027 SWE internships</span>
     <div class="btns">
-      <button class="cmd" id="go" type="button">$ open ibrahim --wins
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn solid" href="#wins">See my work</a>
+      <a class="btn" href="https://www.linkedin.com/in/ibrahim-aasim-58ab06323" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/ibrahimaasim77" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
+  <div class="scroll">scroll ↓</div>
 </header>
 
-<div class="stage">
-  <div class="term" id="term" role="img" aria-label="Terminal listing four first-place hackathon wins in 2026">
-    <div class="bar"><i></i><i></i><i></i><span>~/ibrahim</span></div>
-    <div class="tbody" id="tbody">
-      <div class="ln w" data-t="❯ ibrahim wins --year 2026"></div>
-      <div class="ln"></div>
-      <div class="ln" data-t="  ✓ 1st  Caltech Longevity Hackathon   LongevityBench-Mouse" data-m="  ✓ 1st  Caltech Longevity  LongevityBench"></div>
-      <div class="ln" data-t="  ✓ 1st  UCSF QBI Hackathon            EvoEmu" data-m="  ✓ 1st  UCSF QBI           EvoEmu"></div>
-      <div class="ln" data-t="  ✓ 1st  Unreal Engine Hackathon       MechTwin03     new" data-m="  ✓ 1st  Unreal Engine      MechTwin03 new"></div>
-      <div class="ln" data-t="  ✓ 1st  UCSD × MTC × Replit           Saff           new" data-m="  ✓ 1st  UCSD MTC Buildathon Saff      new"></div>
-      <div class="ln"></div>
-      <div class="ln m" data-t="  4 wins · $6,000 in prizes · 1 research grant"></div>
-      <div class="grow"></div>
-      <div class="rule"></div>
-      <div class="ln w">❯ <span class="caret">&nbsp;</span></div>
-      <div class="rule"></div>
-      <div class="ln m">  ucsd | math-cs '28 | open to summer 2027</div>
-      <div class="ln amber">  ▸▸ building mode on · esc to interrupt</div>
+<section class="about" id="about">
+  <div class="note-wrap">
+    <div class="paper" id="paper">
+      <div class="tape l"></div><div class="tape r"></div>
+      <div class="lbl">About me</div>
+      <p>I came to programming through math and stayed for the building. I transferred to UCSD from Fullerton College, and I still teach math on the side: explain limits to a ninth grader and you can explain anything.</p>
+      <p class="bold">Right now that means protein research at UCSF, computer vision that drives things in real time, and a lot of late nights at hackathons.</p>
+      <div class="sig">— Ibrahim</div>
     </div>
   </div>
-</div>
-
-<section class="ask center" aria-label="Questions">
-  <div class="wrap rv"><h2 class="h">Ask me about anything I've built,</h2></div>
-  <div class="rows rv">
-    <div class="row r1"></div>
-    <div class="row r2"></div>
-    <div class="row r3"></div>
-  </div>
-  <p class="note-line rv">Every answer is on this page, with the code linked.</p>
 </section>
 
-<section aria-label="Numbers">
+<section aria-label="Highlights">
   <div class="wrap nums">
-    <div class="num rv"><div class="big"><span class="n" data-to="4">4</span><span class="u">first places</span></div><p>in 2026, across AI evaluation, protein design, computer vision and a consumer app.</p></div>
-    <div class="num rv"><div class="big"><span class="n" data-to="24">24</span><span class="u">hours</span></div><p>to build EvoEmu at UCSF. It's now research on a $10K grant.</p></div>
-    <div class="num rv"><div class="big"><span class="n" data-to="250" data-suffix="+">250+</span><span class="u">competitors</span></div><p>at the Caltech Longevity Hackathon. Two of us won.</p></div>
+    <div class="num rv"><span class="n" data-to="4">4</span><span class="u">first places</span><p>at hackathons in 2026, across AI, biology, computer vision and a consumer app.</p></div>
+    <div class="num rv d1"><span class="n">$<span data-to="10">10</span>K</span><span class="u">research grant</span><p>to keep developing EvoEmu at UCSF after it won the QBI Hackathon.</p></div>
+    <div class="num rv d2"><span class="n">3.95</span><span class="u">GPA</span><p>at Fullerton College before transferring to UC San Diego.</p></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow">Experience</span><h2 class="h">Where I've worked</h2></div>
+    <div class="xp">
+      <div class="xrow rv">
+        <div class="when">May 2026 – now</div>
+        <div>
+          <h3>Machine Learning Research Intern</h3>
+          <div class="org">UCSF · San Francisco</div>
+          <p>Building the protein optimization pipeline behind EvoEmu: ESM-2 and BioEmu to score and rank mutations, FastAPI inference with async GPU backends, and 76 automated tests. The work has <strong>$10K in funding</strong>, and I presented it at the QBI AI Symposium.</p>
+        </div>
+      </div>
+      <div class="xrow rv">
+        <div class="when">Feb – May 2026</div>
+        <div>
+          <h3>AI/ML Research Contributor</h3>
+          <div class="org">Insilico Medicine · Caltech</div>
+          <p>Validated 74,500+ genotype-phenotype labels and found 407 mislabeled records, and benchmarked LLMs for hallucinated genes and bad scientific reasoning. <strong>Acknowledged in a peer-reviewed Cell paper</strong> on AI in aging biology.</p>
+        </div>
+      </div>
+      <div class="xrow rv">
+        <div class="when">Part-time</div>
+        <div>
+          <h3>Lead Math Instructor</h3>
+          <div class="org">Mathnasium</div>
+          <p>Teaching math part-time alongside school.</p>
+        </div>
+      </div>
+    </div>
+    <div class="edu">
+      <div class="ecard rv"><div class="k">Class of 2028</div><h4>UC San Diego</h4><p>B.S. Mathematics-Computer Science</p></div>
+      <div class="ecard rv d1"><div class="k">2024 – 2026</div><h4>Fullerton College</h4><p>A.S. Computer Science and Math · 3.95 GPA</p></div>
+    </div>
   </div>
 </section>
 
 <section id="wins">
   <div class="wrap">
-    <div class="rv"><h2 class="h">Four builds, four first places</h2></div>
-    <p class="sub rv">Each one in a different field, each built in a day or less. The two newest: the Unreal Engine Hackathon in August and the UCSD Buildathon.</p>
+    <div class="rv"><span class="eyebrow">Hackathons</span><h2 class="h">Four builds, four first places</h2></div>
+    <p class="sub rv">Each one in a different field, each built in a day or less. The two newest are from the Unreal Engine Hackathon in August and the UCSD Buildathon.</p>
     <div class="cards">
       <article class="win" data-rot="1.5" data-x="-60">
         <div class="top"><span class="tag">Caltech · May 2026</span></div>
@@ -316,7 +308,7 @@
         <div class="first">1st</div>
         <h3>EvoEmu</h3>
         <div class="ev">UCSF QBI Hackathon</div>
-        <p>In-silico directed evolution toward a target protein shape. Now continuing as grant-funded research.</p>
+        <p>In-silico directed evolution toward a target protein shape. It turned into my research at UCSF.</p>
         <div class="lk"><a href="https://github.com/ibrahimaasim77/EvoEmu" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/posts/ibrahim-aasim-58ab06323_hackathon-computationalbiology-machinelearning-ugcPost-7478236967692947456-NCVU/" target="_blank" rel="noopener">The story</a></div>
       </article>
       <article class="win" data-rot="-1" data-x="-60">
@@ -341,76 +333,60 @@
 
 <section id="research">
   <div class="wrap">
-    <div class="rv"><h2 class="h">Protein shapes, on purpose</h2></div>
+    <div class="rv"><span class="eyebrow">Research</span><h2 class="h">Protein shapes, on purpose</h2></div>
     <p class="sub rv">Proteins don't hold one shape. Many switch between two, and which one they favor decides whether they work. EvoEmu evolves a sequence until it settles where you want it, with the fewest mutations.</p>
     <div class="steps">
       <div class="step rv"><div class="k">01</div><h4>Where to mutate</h4><p>Score every residue and keep the handful that drive the switch.</p></div>
-      <div class="step rv"><div class="k">02</div><h4>Which mutants survive</h4><p>Rank candidates by predicted stability, so nothing proposed fails to fold.</p></div>
-      <div class="step rv"><div class="k">03</div><h4>What shape they take</h4><p>Sample each candidate's ensemble and count how often it lands in each state.</p></div>
+      <div class="step rv d1"><div class="k">02</div><h4>Which mutants survive</h4><p>Rank candidates by predicted stability, so nothing proposed fails to fold.</p></div>
+      <div class="step rv d2"><div class="k">03</div><h4>What shape they take</h4><p>Sample each candidate's ensemble and count how often it lands in each state.</p></div>
     </div>
-    <p class="research-note rv">A genetic algorithm searches over the results and seeds the next round. Built in 24 hours at the <strong>UCSF QBI Hackathon</strong>, now continuing on a <strong>$10K grant</strong>. I presented it at the QBI AI Symposium this fall.</p>
+    <p class="research-note rv">A genetic algorithm searches over the results and seeds the next round. Built in 24 hours at the <strong>UCSF QBI Hackathon</strong>, now continuing on a <strong>$10K grant</strong>, with benchmarking against experimentally characterized proteins up next.</p>
     <div class="chips rv"><span>BioEmu</span><span>ESM-2</span><span>Dyna-1</span><span>ThermoMPNN</span><span>genetic algorithms</span><span>python</span></div>
   </div>
 </section>
 
 <section id="projects">
   <div class="wrap">
-    <div class="rv"><h2 class="h">More things I've built</h2></div>
-    <div class="pterm rv">
-      <div class="bar"><i></i><i></i><i></i></div>
-      <div class="body">
-        <div style="color:#fff">$ ls ~/projects --why</div>
-        <a class="proj" href="https://github.com/ibrahimaasim77/RepoReview" target="_blank" rel="noopener">
-          <div class="nm">1. RepoReview/</div>
-          <div class="why">why: code review that knows your codebase. vector index + structured LLM pass</div>
-          <div class="st">python · chromadb · streamlit · live on railway</div>
-        </a>
-        <a class="proj" href="https://github.com/gokulmc/tactyle-touch" target="_blank" rel="noopener">
-          <div class="nm">2. tactyle-touch/</div>
-          <div class="why">why: control your Mac with your bare hand through the webcam</div>
-          <div class="st">mediapipe · swift · python</div>
-        </a>
-        <a class="proj" href="https://github.com/ibrahimaasim77/multi-agent-trading-system" target="_blank" rel="noopener">
-          <div class="nm">3. market-analysis/</div>
-          <div class="why">why: multi-agent research system, a human makes every decision</div>
-          <div class="st">claude code · mcp · python</div>
-        </a>
-      </div>
+    <div class="rv"><span class="eyebrow">Projects</span><h2 class="h">Other things I've built</h2></div>
+    <div class="plist">
+      <a class="proj rv" href="https://github.com/ibrahimaasim77/RepoReview" target="_blank" rel="noopener">
+        <div><div class="kind">AI tools</div><h3>RepoReview</h3></div>
+        <div class="desc"><p>A code reviewer that knows your codebase. It indexes a repository into a vector database, pulls the relevant context for each change and runs a structured LLM review. Deployed on Railway.</p><div class="stack">Python · ChromaDB · Streamlit</div></div>
+        <span class="go">→</span>
+      </a>
+      <a class="proj rv" href="https://github.com/gokulmc/tactyle-touch" target="_blank" rel="noopener">
+        <div><div class="kind">Computer vision</div><h3>Tactyle Touch</h3></div>
+        <div class="desc"><p>Control a computer with your bare hand through the webcam. Pinches and finger poses become clicks, scrolls and drags, system-wide, from a macOS menu-bar app.</p><div class="stack">MediaPipe · Swift · Python</div></div>
+        <span class="go">→</span>
+      </a>
+      <a class="proj rv" href="https://github.com/ibrahimaasim77/multi-agent-trading-system" target="_blank" rel="noopener">
+        <div><div class="kind">Systems</div><h3>Market Analysis System</h3></div>
+        <div class="desc"><p>A multi-agent research system that gathers market data and drafts analysis, with a human making every decision. Built to learn how LLM systems behave when real stakes are involved.</p><div class="stack">Claude Code · MCP · Python</div></div>
+        <span class="go">→</span>
+      </a>
     </div>
   </div>
 </section>
 
-<div class="note-wrap">
-  <div class="paper" id="paper">
-    <div class="tape l"></div><div class="tape r"></div>
-    <div class="author"><div class="av"></div><div><b>Ibrahim Aasim</b><small>Math-CS · UC San Diego</small></div></div>
-    <p>I came to programming through math and stayed for the building. I teach math too: explain limits to a ninth grader and you can explain anything.</p>
-    <p class="bold">Right now I'm on protein research at UCSF and things that see and move, and looking for a Summer 2027 SWE internship.</p>
-    <hr><div class="meta">San Diego · Dec 2026</div>
-  </div>
-</div>
-
 <section class="contact" id="contact">
   <div class="rv"><h2 class="h">Let's talk</h2></div>
-  <div class="btns rv" style="margin-top:56px">
-    <a class="cmd" href="https://github.com/ibrahimaasim77" target="_blank" rel="noopener">$ open github.com/ibrahimaasim77</a>
-    <a class="btn" href="https://www.linkedin.com/in/ibrahim-aasim-58ab06323" target="_blank" rel="noopener">LinkedIn</a>
+  <p class="sub rv">I'm looking for software engineering internships for Summer 2027. The best way to reach me is LinkedIn.</p>
+  <div class="btns rv">
+    <a class="btn solid" href="https://www.linkedin.com/in/ibrahim-aasim-58ab06323" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    <a class="btn" href="https://github.com/ibrahimaasim77" target="_blank" rel="noopener">GitHub</a>
   </div>
 </section>
 
 <footer>
-  <div class="done">✻ Built. (4 wins · $6,000 · 1 research grant)</div>
-  <div class="rule"></div>
-  <div style="color:#fff">❯ <span id="ftype"></span><span class="caret">&nbsp;</span></div>
-  <div class="rule"></div>
-  <div class="stat"><span>ibrahim | ucsd | <span class="teal">0% idle</span></span><span style="color:var(--dim)">© 2026 · San Diego, CA</span></div>
-  <div class="fl">▸▸ <a href="https://github.com/ibrahimaasim77" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ibrahim-aasim-58ab06323" target="_blank" rel="noopener">LinkedIn</a> · <a href="#top">back to top</a></div>
+  <span>© 2026 Ibrahim Aasim · San Diego, CA</span>
+  <a href="#top">Back to top ↑</a>
 </footer>
 
 <script>
 (function(){
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mobile = matchMedia('(max-width:820px)').matches;
+
   /* cold-open intro, once per visit */
   var intro = document.getElementById('intro');
   function reveal(){ document.body.classList.add('loaded'); }
@@ -440,81 +416,26 @@
     timers.push(setTimeout(end, t + 300));
   }
 
-  /* question pills: each row doubled for a seamless loop */
-  var Q = [
-    [["how did 2 people beat 250+ at Caltech?","#wins"],["what does EvoEmu actually evolve?","#research"],["why a digital twin in Unreal?","#wins"],["what's in the terminal up top?","#top"]],
-    [["what happens when the adhan hits in Saff?","#wins"],["how does RepoReview know your codebase?","#projects"],["what's next for the research?","#research"],["what's the $10K grant for?","#research"]],
-    [["can a webcam replace a mouse?","#projects"],["are you open to Summer 2027?","#contact"],["which win is the newest?","#wins"],["how do I reach you?","#contact"]]
-  ];
-  document.querySelectorAll('.row').forEach(function(r,i){
-    var html = Q[i].map(function(q){ return '<a class="pill" href="'+q[1]+'">'+q[0]+'</a>'; }).join('');
-    r.innerHTML = html + html.replace(/class="pill"/g,'class="pill" aria-hidden="true" tabindex="-1"');
-  });
-  var pills = document.querySelectorAll('.pill');
-  if(!reduced){
-    var k = 0;
-    setInterval(function(){
-      pills.forEach(function(p){ p.classList.remove('lit'); });
-      k = (k + 5) % pills.length; pills[k].classList.add('lit');
-    }, 1800);
-  }
-
   /* reveals */
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   },{threshold:.2, rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 
-  /* big numbers count up */
+  /* numbers count up */
   var nio = new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(!e.isIntersecting) return; nio.unobserve(e.target);
-      var el = e.target, to = +el.dataset.to, suf = el.dataset.suffix || '';
-      if(reduced){ el.textContent = to + suf; return; }
+      var el = e.target, to = +el.dataset.to;
+      if(reduced){ el.textContent = to; return; }
       var s = null; (function st(ts){ if(!s) s = ts; var t = Math.min((ts - s)/1600, 1);
-        el.textContent = Math.round(to*(1 - Math.pow(1-t, 4))) + suf; if(t < 1) requestAnimationFrame(st); })(performance.now());
+        el.textContent = Math.round(to*(1 - Math.pow(1-t, 4))); if(t < 1) requestAnimationFrame(st); })(performance.now());
     });
   },{threshold:.5});
-  document.querySelectorAll('.n[data-to]').forEach(function(el){ if(!reduced) el.textContent = '0' + (el.dataset.suffix||''); nio.observe(el); });
+  document.querySelectorAll('[data-to]').forEach(function(el){ if(!reduced) el.textContent = '0'; nio.observe(el); });
 
-  /* terminal: type lines once it's on screen */
-  var lines = document.querySelectorAll('#tbody .ln[data-t]');
-  function colorize(t){ return t.replace(/✓/g,'<span class="ok">✓</span>').replace(/ new$/,' <span class="nw">new</span>'); }
-  function typeAll(){
-    if(reduced){ lines.forEach(function(l){ l.innerHTML = colorize((mobile && l.dataset.m) || l.dataset.t); }); return; }
-    var i = 0;
-    (function next(){
-      if(i >= lines.length) return;
-      var l = lines[i++], t = (mobile && l.dataset.m) || l.dataset.t, c = 0, fast = i > 1;
-      (function ch(){
-        c += fast ? 3 : 1;
-        l.textContent = t.slice(0, c);
-        if(c < t.length) setTimeout(ch, fast ? 8 : 38);
-        else { l.innerHTML = colorize(t); setTimeout(next, fast ? 120 : 380); }
-      })();
-    })();
-  }
-  var tio = new IntersectionObserver(function(es){
-    if(es[0].isIntersecting){ tio.disconnect(); setTimeout(typeAll, 500); }
-  },{threshold:.35});
-  tio.observe(document.getElementById('term'));
-
-  /* footer prompt types itself */
-  var ft = document.getElementById('ftype'), fdone = false;
-  var fio = new IntersectionObserver(function(es){
-    if(!es[0].isIntersecting || fdone) return; fdone = true; fio.disconnect();
-    var s = "let's build something together", c = 0;
-    if(reduced){ ft.textContent = s; return; }
-    (function go(){ ft.textContent = s.slice(0, ++c); if(c < s.length) setTimeout(go, 45); })();
-  });
-  fio.observe(document.querySelector('footer'));
-
-  document.getElementById('go').addEventListener('click', function(){
-    document.getElementById('wins').scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
-  });
-
-  /* scroll-linked 3D: terminal falls into its tilt, win cards settle, note swings down */
-  var nav = document.getElementById('nav'), term = document.getElementById('term');
+  /* scroll-linked 3D: win cards settle into place, note swings down */
+  var nav = document.getElementById('nav');
   var cards = document.querySelectorAll('.win'), paper = document.getElementById('paper');
   function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
   function ease(p){ return 1 - Math.pow(1-p, 3); }
@@ -522,10 +443,6 @@
     var vh = innerHeight;
     nav.classList.toggle('solid', scrollY > 40);
     if(reduced) return;
-    var r = term.getBoundingClientRect();
-    var e = ease(clamp(1 - (r.top - vh*0.15) / (vh*0.75), 0, 1));
-    term.style.transform = 'rotateX(' + (38*(1-e)) + 'deg) rotateZ(' + (-4*e) + 'deg) scale(' + (0.86 + 0.14*e) + ') translateY(' + (60*(1-e)) + 'px)';
-    term.style.opacity = 0.25 + 0.75*e;
     cards.forEach(function(c){
       var b = c.getBoundingClientRect();
       var f = ease(clamp(1 - (b.top - vh*0.35) / (vh*0.65), 0, 1));
@@ -534,7 +451,7 @@
       c.style.opacity = 0.15 + 0.85*f;
     });
     var pb = paper.getBoundingClientRect();
-    var pf = ease(clamp(1 - (pb.top - vh*0.3) / (vh*0.6), 0, 1));
+    var pf = ease(clamp(1 - (pb.top - vh*0.45) / (vh*0.5), 0, 1));
     paper.style.transform = 'translateY(' + (-80*(1-pf)) + 'px) rotateX(' + (-30*(1-pf)) + 'deg) rotate(' + (-1.2 - 6*(1-pf)) + 'deg)';
     paper.style.opacity = 0.2 + 0.8*pf;
   }
